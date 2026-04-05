@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Freedom Struggle — Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface2: #1e2330;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #eef0f5;
+    --text2: #9aa0b4;
+    --text3: #5a607a;
+    --green: #4caf7d;
+    --green-bg: rgba(76,175,125,0.12);
+    --red: #e05c5c;
+    --red-bg: rgba(224,92,92,0.12);
+    --blue: #5b8dee;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d0f14 0%, #161520 50%, #0f1218 100%);
+    border-bottom: 1px solid var(--border2);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% -10%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--text);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .header h1 span { color: var(--gold); }
+  .header-sub {
+    color: var(--text2);
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+  .meta-row {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; color: var(--text2);
+  }
+  .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .progress-bar-bg {
+    flex: 1; height: 4px; background: var(--border2);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px; transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 12px; color: var(--text2);
+    white-space: nowrap; font-weight: 500;
+    min-width: 80px; text-align: right;
+  }
+  .timer-display {
+    font-size: 13px; font-weight: 600;
+    color: var(--gold); font-variant-numeric: tabular-nums;
+    min-width: 50px;
+  }
+  .timer-display.urgent { color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ── LAYOUT ── */
+  .main { max-width: 820px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--gold);
+    font-weight: 600; letter-spacing: 0.5px;
+    margin: 2.5rem 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-num {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    font-size: 11px; font-weight: 600;
+    padding: 2px 9px; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem 1.2rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: var(--border2); }
+  .q-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .q-num {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    font-size: 11px; font-weight: 600;
+    min-width: 30px; height: 30px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .q-text {
+    font-size: 14.5px; color: var(--text);
+    font-weight: 500; line-height: 1.6;
+    flex: 1;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 7px; }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .opt-label:hover { background: var(--surface2); border-color: var(--border2); }
+  .opt-label input[type="radio"] { display: none; }
+  .opt-label.selected { background: var(--gold-dim); border-color: rgba(201,168,76,0.4); }
+  .opt-letter {
+    background: var(--surface2);
+    color: var(--text3);
+    font-size: 11px; font-weight: 600;
+    min-width: 22px; height: 22px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .opt-label.selected .opt-letter { background: var(--gold); color: #0d0f14; }
+  .opt-text { font-size: 13.5px; color: var(--text2); line-height: 1.5; }
+  .opt-label.selected .opt-text { color: var(--text); }
+
+  /* ── SUBMIT SECTION ── */
+  .submit-section {
+    margin-top: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+  }
+  .submit-note { color: var(--text2); font-size: 13px; margin-bottom: 1.25rem; }
+  .submit-note strong { color: var(--text); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #0d0f14;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: var(--radius-sm);
+    padding: 13px 40px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-submit:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-submit:active { transform: scale(0.98); }
+  .unanswered-warn {
+    color: var(--red); font-size: 13px; margin-top: 1rem;
+    display: none;
+  }
+
+  /* ── SCORE SCREEN ── */
+  #score-screen {
+    display: none;
+    max-width: 820px; margin: 0 auto; padding: 2rem 1.25rem 4rem;
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+
+  .score-hero {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    position: relative; overflow: hidden;
+  }
+  .score-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .score-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); margin-bottom: 0.5rem; }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: 0.4rem;
+  }
+  .score-denom { font-size: 1.1rem; color: var(--text2); margin-bottom: 1.5rem; }
+  .score-pct {
+    display: inline-block;
+    font-size: 1.6rem; font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .score-grade {
+    display: inline-block;
+    padding: 5px 18px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .grade-ex { background: rgba(76,175,125,0.2); color: #4caf7d; }
+  .grade-gd { background: rgba(91,141,238,0.2); color: #5b8dee; }
+  .grade-av { background: rgba(255,183,77,0.2); color: #ffb74d; }
+  .grade-pw { background: rgba(224,92,92,0.2); color: var(--red); }
+
+  .stat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .stat-box {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.5rem; font-weight: 600; margin-bottom: 2px; }
+  .stat-lbl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+  .val-green { color: var(--green); }
+  .val-red { color: var(--red); }
+  .val-blue { color: var(--blue); }
+
+  /* ── SECTION SCORES ── */
+  .section-scores { margin-bottom: 1.5rem; }
+  .ss-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--text2);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ss-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .ss-name { font-size: 13px; color: var(--text2); min-width: 200px; }
+  .ss-bar-bg { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .ss-bar-fill { height: 100%; border-radius: 3px; background: var(--gold); transition: width 1s ease; }
+  .ss-pct { font-size: 12px; color: var(--text2); font-weight: 600; min-width: 36px; text-align: right; }
+
+  /* ── REVIEW ── */
+  .review-section { margin-top: 2rem; }
+  .review-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--text);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 0.85rem;
+  }
+  .review-card.correct { border-left: 3px solid var(--green); }
+  .review-card.wrong { border-left: 3px solid var(--red); }
+  .review-card.skipped { border-left: 3px solid var(--text3); }
+  .review-q { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 0.6rem; display: flex; gap: 10px; }
+  .review-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 2px 8px;
+    border-radius: 10px; white-space: nowrap;
+    align-self: flex-start; margin-top: 2px;
+  }
+  .badge-c { background: var(--green-bg); color: var(--green); }
+  .badge-w { background: var(--red-bg); color: var(--red); }
+  .badge-s { background: var(--surface2); color: var(--text3); }
+  .review-answers { font-size: 12.5px; color: var(--text2); margin-bottom: 0.5rem; }
+  .ans-correct { color: var(--green); font-weight: 600; }
+  .ans-wrong { color: var(--red); text-decoration: line-through; }
+  .review-exp {
+    font-size: 12px; color: var(--text3); line-height: 1.6;
+    padding: 8px 10px;
+    background: var(--surface2);
+    border-radius: 6px;
+  }
+
+  .btn-retake {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #0d0f14;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 700;
+    border: none; border-radius: var(--radius-sm);
+    padding: 11px 28px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    text-decoration: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px) {
+    .stat-grid { grid-template-columns: repeat(3,1fr); gap: 8px; }
+    .stat-val { font-size: 1.2rem; }
+    .ss-name { min-width: 140px; font-size: 12px; }
+    .meta-row { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">BA LLB Entrance · Mock Test</div>
+  <h1>Indian <span>Freedom Struggle</span></h1>
+  <p class="header-sub">Full-Length Practice Examination · 100 Questions</p>
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-dot"></div>100 Questions</div>
+    <div class="meta-item"><div class="meta-dot"></div>60 Minutes</div>
+    <div class="meta-item"><div class="meta-dot"></div>1 Mark Each</div>
+    <div class="meta-item"><div class="meta-dot"></div>No Negative Marking</div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <span class="timer-display" id="timer">60:00</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+  <span class="progress-text" id="progress-text">0 / 100 answered</span>
+</div>
+
+<!-- QUIZ FORM -->
+<div class="main" id="quiz-main">
+  <form id="quiz-form"></form>
+
+  <div class="submit-section">
+    <p class="submit-note">Ensure you have attempted all questions before submitting. <strong>This action cannot be undone.</strong></p>
+    <button type="button" class="btn-submit" onclick="submitExam()">Submit Exam</button>
+    <p class="unanswered-warn" id="warn-msg"></p>
+  </div>
+</div>
+
+<!-- SCORE SCREEN -->
+<div id="score-screen">
+  <div class="score-hero">
+    <div class="score-label">Your Score</div>
+    <div class="score-num" id="final-score">—</div>
+    <div class="score-denom">out of 100</div>
+    <div class="score-pct" id="final-pct"></div><br>
+    <div class="score-grade" id="final-grade"></div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-val val-green" id="stat-correct">—</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val val-red" id="stat-wrong">—</div>
+        <div class="stat-lbl">Wrong</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val val-blue" id="stat-skipped">—</div>
+        <div class="stat-lbl">Skipped</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-scores">
+    <div class="ss-title">Performance by Topic</div>
+    <div id="section-breakdown"></div>
+  </div>
+
+  <div class="review-section">
+    <div class="review-title">Detailed Answer Review</div>
+    <div id="review-list"></div>
+  </div>
+
+  <div style="text-align:center">
+    <button class="btn-retake" onclick="location.reload()">Retake Test</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ── REVOLT OF 1857 (Q1–Q22) ──
+  { section:"Revolt of 1857", q:"The Revolt of 1857 occurred during the Governor-Generalship of:", opts:["Lord Dalhousie","Lord Canning","Lord Curzon","Lord Wellesley"], ans:1, exp:"Lord Canning was the Governor-General during the Revolt of 1857. He later became India's first Viceroy after the Crown took over from the East India Company." },
+  { section:"Revolt of 1857", q:"The immediate cause of the Revolt of 1857 was the introduction of Enfield rifles whose cartridges were believed to be greased with:", opts:["Vegetable oil and wax","Beef and pork fat","Goat and sheep fat","Mustard oil"], ans:1, exp:"The cartridges for the new Enfield rifles were rumoured to be greased with beef and pork fat, deeply offending both Hindu and Muslim soldiers who had to bite them open." },
+  { section:"Revolt of 1857", q:"Mangal Pandey killed two British officers — Hugeson and Baugh — at:", opts:["Meerut","Kanpur","Barrackpore","Delhi"], ans:2, exp:"On March 29, 1857, Mangal Pandey of the 34th Native Infantry killed two British officers at Barrackpore near Calcutta. He was later arrested and hanged." },
+  { section:"Revolt of 1857", q:"The mutiny formally began at Meerut on:", opts:["March 29, 1857","May 10, 1857","May 11, 1857","June 4, 1857"], ans:1, exp:"The mutiny formally started at Meerut on May 10, 1857, when soldiers revolted following punishment of sepoys who refused to use the greased cartridges." },
+  { section:"Revolt of 1857", q:"The 82-year-old ruler proclaimed 'Shahenshah-i-Hindustan' during the Revolt of 1857 was:", opts:["Nana Sahib","Tantia Tope","Bahadur Shah Zafar","Kuer Singh"], ans:2, exp:"When the soldiers from Meerut reached Delhi on May 11, 1857, local soldiers revolted and proclaimed the 82-year-old Bahadur Shah Zafar as Shahenshah-i-Hindustan." },
+  { section:"Revolt of 1857", q:"Which of the following states remained quite unaffected during the Revolt of 1857?", opts:["Awadh","Punjab","South India","Jhansi"], ans:2, exp:"South India remained quite unaffected by the Revolt of 1857. Punjab and Bengal were only marginally affected while the revolt spread mainly across North and Central India." },
+  { section:"Revolt of 1857", q:"Avadh was annexed in 1856 on charges of:", opts:["Failure to pay tribute","Mal-administration","Supporting enemy powers","Doctrine of Lapse"], ans:1, exp:"Awadh (Avadh) was annexed in 1856 by Lord Dalhousie on charges of mal-administration. This was one of the major political causes of the Revolt of 1857." },
+  { section:"Revolt of 1857", q:"The Doctrine of Lapse was devised by:", opts:["Lord Curzon","Lord Wellesley","Lord Dalhousie","Lord Canning"], ans:2, exp:"Lord Dalhousie devised the Doctrine of Lapse under which states like Satara, Jhansi, Nagpur, and Sambhalpur were annexed if a ruler died without a natural heir. It was withdrawn after the revolt." },
+  { section:"Revolt of 1857", q:"Sir Hugh Rose described which leader as 'the best and bravest military leader of the rebels'?", opts:["Begum Hazrat Mahal","Rani Lakshmi Bai","Tantia Tope","Nana Sahib"], ans:1, exp:"Sir Hugh Rose famously described Rani Lakshmi Bai of Jhansi as 'the best and bravest military leader of the rebels.' She died fighting on the battle-field on June 18, 1858." },
+  { section:"Revolt of 1857", q:"Who suppressed the revolt at Delhi during the Revolt of 1857?", opts:["Colin Campbell","Hugh Rose","John Nicholson","Colonel Neil"], ans:2, exp:"John Nicholson was the British suppressor at Delhi during the Revolt of 1857. Delhi fell to the British on September 20, 1857." },
+  { section:"Revolt of 1857", q:"Tantia Tope's original name was:", opts:["Dhundhu Pant","Ramchandra Panduranga","Nana Rao","Baji Rao"], ans:1, exp:"Tantia Tope's original name was Ramchandra Panduranga. He was a loyal commander of Nana Sahib and was captured and executed on April 15, 1859." },
+  { section:"Revolt of 1857", q:"After the Revolt of 1857, the British government pursued which policy?", opts:["Policy of liberalisation","Policy of divide and rule","Policy of Indianisation","Policy of assimilation"], ans:1, exp:"After the Revolt of 1857, the British pursued the policy of 'Divide and Rule', deepening communal divisions between Hindus and Muslims to prevent any united opposition." },
+  { section:"Revolt of 1857", q:"Which historian described the 1857 revolt as 'wholly unpatriotic and selfish Sepoy Mutiny with no native leadership and no popular support'?", opts:["V.D. Savarkar","R.C. Mazumdar","Karl Marx","John Seeley"], ans:3, exp:"John Seeley described the revolt as 'wholly unpatriotic and selfish Sepoy Mutiny with no native leadership and no popular support.' Savarkar called it the First War of Independence." },
+  { section:"Revolt of 1857", q:"In August 1858, the British Parliament passed an Act that:", opts:["Divided Bengal","Introduced separate electorates","Transferred power from Company to British Crown","Gave Indians voting rights"], ans:2, exp:"The Act of August 1858 ended the rule of the East India Company and transferred governance to the British Crown. The Governor-General also became the Viceroy." },
+  { section:"Revolt of 1857", q:"Nana Sahib's original name was:", opts:["Ramchandra Panduranga","Dhundhu Pant","Birjis Qadr","Baji Rao"], ans:1, exp:"Nana Sahib's original name was Dhundhu Pant. He was the adopted son of Peshwa Baji Rao II. He escaped to Nepal after the revolt." },
+  { section:"Revolt of 1857", q:"The revolt centre at Lucknow was suppressed by:", opts:["John Nicholson","Hugh Rose","Colin Campbell","Colonel Neil"], ans:2, exp:"Colin Campbell suppressed the revolt at both Kanpur and Lucknow. He recaptured Lucknow finally on March 21, 1858." },
+  { section:"Revolt of 1857", q:"Karl Marx wrote which book on the Revolt of 1857?", opts:["Causes of Indian Revolt","The India War of Independence","The First Indian War of Independence 1857-59","Civil Rebellion in Indian Mutinies"], ans:2, exp:"Karl Marx wrote 'The First Indian War of Independence 1857-59' published in 1859. He viewed the revolt as a national uprising against British imperialism." },
+  { section:"Revolt of 1857", q:"V.D. Savarkar's book on the Revolt of 1857 was published in:", opts:["1857","1873","1909","1957"], ans:2, exp:"V.D. Savarkar's 'The India War of Independence' was published in 1909, calling the revolt 'The First War of Independence.'" },
+  { section:"Revolt of 1857", q:"Which British statesman said the revolt was 'a national revolt rooted in deep mistrust'?", opts:["John Seeley","Karl Marx","Benjamin Disraeli","R.C. Mazumdar"], ans:2, exp:"Benjamin Disraeli, the Opposition Leader in Britain, described the Revolt of 1857 as 'a national revolt rooted in deep mistrust' — a more sympathetic view compared to other British politicians." },
+  { section:"Revolt of 1857", q:"The significance of the Revolt of 1857 lay importantly in:", opts:["Complete political unity","Hindu-Muslim unity without communal feelings","Victory of Indians over British","Establishment of Indian Parliament"], ans:1, exp:"The most important element in the revolt was Hindu-Muslim unity. People exhibited patriotic sentiment without any touch of communal feelings, which is what made it historically significant." },
+  { section:"Revolt of 1857", q:"Kuer Singh, the leader of the revolt in Bihar, died on:", opts:["April 15, 1858","April 26, 1858","June 18, 1858","December 6, 1858"], ans:1, exp:"Kuer Singh was wounded during the revolt and died on April 26, 1858. He led the revolt in Bihar along with his associate Amar Singh." },
+  { section:"Revolt of 1857", q:"Bahadur Shah Zafar, after the Revolt of 1857, was deported to:", opts:["Andaman Islands","Rangoon (Burma)","London","Ceylon"], ans:1, exp:"Bahadur Shah Zafar was deported to Rangoon (present-day Yangon, Burma/Myanmar) where he died in 1862 in exile." },
+
+  // ── ORGANISATIONS BEFORE CONGRESS (Q23–Q28) ──
+  { section:"Pre-Congress Organisations", q:"The East India Association was founded in London in 1866 by:", opts:["Surendra Nath Banerjee","Anand Mohan Bose","Dadabhai Naoroji","W.C. Banerjee"], ans:2, exp:"Dadabhai Naoroji founded the East India Association in London in 1866. It was created to influence British public opinion in favour of Indian interests." },
+  { section:"Pre-Congress Organisations", q:"The Indian Association of Calcutta (1876) was founded by:", opts:["Dadabhai Naoroji and Anand Mohan Bose","Surendra Nath Banerjee and Anand Mohan Bose","Shishir Kumar Ghosh","Dwarka Nath Tagore"], ans:1, exp:"The Indian Association of Calcutta (1876) was founded by Surendra Nath Banerjee and Anand Mohan Bose. It was one of the most important pre-Congress nationalist organisations." },
+  { section:"Pre-Congress Organisations", q:"The Poona Sarvajanik Sabha (1870) was founded by:", opts:["Dadabhai Naoroji","S.H. Chiplunkar, G.V. Joshi, M.G. Ranade","Ferozshah Mehta","Badruddin Tyebji"], ans:1, exp:"The Poona Sarvajanik Sabha was founded in 1870 by S.H. Chiplunkar, G.V. Joshi, and M.G. Ranade. It played a crucial role in organising political activity in Maharashtra." },
+  { section:"Pre-Congress Organisations", q:"The Landholders Society, the earliest political organisation in India, was founded in Calcutta in 1837 by:", opts:["Devendra Nath Tagore","Dwarka Nath Tagore","Surendra Nath Banerjee","Anand Mohan Bose"], ans:1, exp:"The Landholders Society was founded in Calcutta in 1837 by Dwarka Nath Tagore. It was one of the earliest political organisations in British India." },
+  { section:"Pre-Congress Organisations", q:"The Bombay Presidency Association (1885) was founded by:", opts:["Gokhale, Ranade, Tilak","Ferozshah Mehta, K.T. Tailang, Badruddin Tyebji","Dadabhai Naoroji, Pherozeshah Mehta","Jagannath Shanker Sheth"], ans:1, exp:"The Bombay Presidency Association (1885) was founded by Ferozshah Mehta, K.T. Tailang, and Badruddin Tyebji — prominent moderate leaders of Bombay." },
+  { section:"Pre-Congress Organisations", q:"The British India Association (Calcutta, 1851) was formed by the merger of:", opts:["Indian League and Indian Association","Landholders Society and British India Society","East India Association and Bombay Association","Poona Sabha and Madras Association"], ans:1, exp:"The British India Association (1851) was formed by the merger of the Landholders Society (1837) and the British India Society (1839), with Devendra Nath Tagore as its founder." },
+
+  // ── INDIAN NATIONAL CONGRESS (Q29–Q42) ──
+  { section:"Indian National Congress", q:"The Indian National Congress was founded in:", opts:["1883","1884","1885","1886"], ans:2, exp:"The Indian National Congress was founded in 1885 by A.O. Hume. Its first session was held at Gokuldas Tejpal Sanskrit College, Bombay, in December 1885." },
+  { section:"Indian National Congress", q:"A.O. Hume was a:", opts:["French journalist","Retired Indian Civil Servant (Englishman)","American diplomat","Irish nationalist"], ans:1, exp:"A.O. Hume was an Englishman and a retired civil servant of the Indian Civil Service. He worked in association with various national leaders to found the INC in 1885." },
+  { section:"Indian National Congress", q:"The first session of INC was held under the presidentship of:", opts:["Dadabhai Naoroji","Ferozshah Mehta","W.C. Banerjee","Badruddin Tyebji"], ans:2, exp:"The first session of the INC (1885) was held under the presidentship of W.C. Bannerji, a veteran lawyer of Calcutta. 72 delegates attended from all over India." },
+  { section:"Indian National Congress", q:"Lord Dufferin described the INC as representing:", opts:["The majority of Indians","A microscopic minority","The educated elite only","A revolutionary movement"], ans:1, exp:"Lord Dufferin (1884-88), the contemporary Viceroy, described the INC as representing 'only a microscopic minority.' This dismissive view ironically helped the INC gain wider popular sympathy." },
+  { section:"Indian National Congress", q:"The first two decades of the INC are described as those of:", opts:["Aggressive nationalism","Moderate demands and confidence in British justice","Violent resistance","Complete non-cooperation"], ans:1, exp:"The first two decades of the INC (1885-1905) are described as the Moderate phase — characterised by moderate demands, constitutional methods, and a sense of confidence in British justice and generosity." },
+  { section:"Indian National Congress", q:"The Indian Council Act of 1892, which allowed some Indians to be indirectly elected, was a result of:", opts:["Extremist pressure","Moderate demands of the INC","The 1857 revolt","Muslim League demands"], ans:1, exp:"The Indian Council Act of 1892 was a result of the moderate demands of the early INC. It allowed some members to be indirectly elected by Indians but kept the official majority intact." },
+  { section:"Indian National Congress", q:"Bipin Chandra Pal called the INC:", opts:["A begging institute","Playing with bubbles","Tottering to its fall","A microscopic minority"], ans:1, exp:"Bipin Chandra Pal, an Extremist leader, criticised the INC as 'playing with bubbles,' implying that the Moderate methods were ineffective and unrealistic." },
+  { section:"Indian National Congress", q:"Sri Aurobindo Ghosh called the INC:", opts:["Playing with bubbles","A begging institute","Tottering to its fall","A microscopic minority"], ans:1, exp:"Sri Aurobindo Ghosh, an Extremist leader, called the INC 'a begging institute,' criticising the moderate approach of petitioning the British government for reforms." },
+  { section:"Indian National Congress", q:"Bal Gangadhar Tilak said the INC should distinguish between:", opts:["Moderates and Extremists","Begging and claiming rights","Violence and non-violence","Indians and British"], ans:1, exp:"Tilak argued that the INC should distinguish between 'begging and claiming rights' — criticising the Moderate approach of merely petitioning the British as supplicants." },
+  { section:"Indian National Congress", q:"The first session of the INC was originally planned to be held in Pune but was shifted to Bombay due to:", opts:["British government orders","Outbreak of cholera in Pune","Flooding in Pune","Tilak's opposition"], ans:1, exp:"The conference was originally planned for Pune in December 1885, but the venue was shifted to Bombay due to the outbreak of cholera in Pune." },
+  { section:"Indian National Congress", q:"The organisation originally formed in 1884 by A.O. Hume before it was renamed INC was called:", opts:["Indian National Union","Indian National Federation","India League","Indian Association"], ans:0, exp:"The Indian National Union was formed in 1884 by A.O. Hume. After receiving unanimous support at the Pune conference, leaders decided to rename it the Indian National Congress." },
+  { section:"Indian National Congress", q:"Among the moderate leaders, who is known as the 'Grand Old Man of India'?", opts:["Gopal Krishna Gokhale","W.C. Banerjee","Dadabhai Naoroji","Surendra Nath Banerjee"], ans:2, exp:"Dadabhai Naoroji is known as the 'Grand Old Man of India.' He was a prominent moderate leader, a Member of British Parliament, and served as INC President multiple times." },
+  { section:"Indian National Congress", q:"Which Moderate leader was known as 'Gokhale — my political guru' by Mahatma Gandhi?", opts:["Dadabhai Naoroji","Gopal Krishna Gokhale","Ferozshah Mehta","Surendra Nath Banerjee"], ans:1, exp:"Mahatma Gandhi called Gopal Krishna Gokhale his 'political guru.' Gandhi wrote 'Gokhale — My Political Guru' describing Gokhale's profound influence on his political thinking." },
+
+  // ── EXTREMIST PHASE (Q43–Q60) ──
+  { section:"Extremist Phase", q:"The Extremist phase of the INC lasted from:", opts:["1885-1905","1905-1917","1917-1930","1930-1947"], ans:1, exp:"The Extremist phase of the Indian National Movement lasted from 1905 to 1917. It was characterised by militant nationalism, swadeshi, boycott, and demands for swaraj." },
+  { section:"Extremist Phase", q:"Which international event demolished the myth of European supremacy and inspired Indian nationalists?", opts:["Abyssinia's victory over Italy (1896) and Japan's victory over Russia (1905)","France's defeat in World War I","America's Civil War","China's Boxer Rebellion"], ans:0, exp:"Abyssinia/Ethiopia's victory over Italy (1896), Boer wars (1899-1902) where British faced reverses, and Japan's victory over Russia (1905) demolished the myth of white supremacy and inspired Indian nationalists." },
+  { section:"Extremist Phase", q:"The Partition of Bengal came into effect on:", opts:["August 7, 1905","October 16, 1905","December 30, 1905","January 1, 1906"], ans:1, exp:"The Partition of Bengal came into effect on October 16, 1905, through a Royal Proclamation under Lord Curzon. It reduced old Bengal by creating a new province of East Bengal." },
+  { section:"Extremist Phase", q:"The main objective behind the Partition of Bengal was to:", opts:["Promote economic development of Eastern Bengal","Destroy political influence of the educated Bengali middle class and divide Hindus and Muslims","Improve administrative efficiency","Promote separate statehood for East Bengal"], ans:1, exp:"The British claimed partition was for administrative efficiency, but the actual motive was to destroy the political influence of the educated middle class (Bengali intelligentsia) and create communal divisions between Hindus and Muslims." },
+  { section:"Extremist Phase", q:"The resolution to boycott British goods was adopted at an INC meeting in Calcutta on:", opts:["October 16, 1905","August 7, 1905","December 28, 1905","April 7, 1905"], ans:1, exp:"On August 7, 1905, the resolution to boycott British goods was adopted at an INC meeting in Calcutta. It began as a purely economic measure for the development of Indian industry." },
+  { section:"Extremist Phase", q:"The INC endorsed the Swadeshi and Boycott Movement at which session in 1905?", opts:["Calcutta Session","Benaras Session","Bombay Session","Surat Session"], ans:1, exp:"The INC took up the Swadeshi call at the Benaras Session of 1905, presided over by G.K. Gokhale, supporting the Swadeshi and Boycott Movement of Bengal." },
+  { section:"Extremist Phase", q:"Bal Gangadhar Tilak founded which two newspapers?", opts:["New India and Vande Matram","Kesari (Marathi) and Maratha (English)","Jugantar and Kal","Amrita Bazar Patrika and Tribune"], ans:1, exp:"Tilak launched two newspapers — Kesari (in Marathi) and Maratha (in English) — to spread nationalist ideas. He also organised Ganpati Festival (1893) and Shivaji Festival (1895)." },
+  { section:"Extremist Phase", q:"Bal Gangadhar Tilak is famous for the slogan:", opts:["Vande Mataram","Inquilab Zindabad","Swaraj is my birth right and I will have it","Do or Die"], ans:2, exp:"Bal Gangadhar Tilak's famous assertion was 'Swaraj is my birth right and I will have it.' He was the uncompromising leader of the Extremists and was influenced by Agarkar, Ranade, and Naoroji." },
+  { section:"Extremist Phase", q:"The INC split at the Surat Session of 1907 was held on the banks of river:", opts:["Godavari","Sabarmati","Tapti","Narmada"], ans:2, exp:"The famous Surat Split of 1907 occurred at the INC session held on the banks of the river Tapti (Tapi), with Extremists led by Tilak, Lajpat Rai, Pal and Moderates led by Gokhale." },
+  { section:"Extremist Phase", q:"After the Surat Split, the government launched a massive attack on Extremists by arresting their main leader Tilak and sending him to Mandalay Jail for:", opts:["2 years","4 years","6 years","10 years"], ans:2, exp:"After the Surat Split (1907), the government arrested Tilak and sent him to Mandalay Jail (Burma) for 6 years. After 1908, the national movement as a whole declined significantly." },
+  { section:"Extremist Phase", q:"Sri Aurobindo Ghosh started which Bengali daily?", opts:["Kesari","New India","Jugantar","Vande Matram"], ans:2, exp:"Sri Aurobindo Ghosh started the Bengali daily 'Jugantar.' He also wrote seditious articles in 'Vande Matram' and was put to trial for the Maniktalla (Calcutta) Bomb Conspiracy Case." },
+  { section:"Extremist Phase", q:"Lala Lajpat Rai founded the National School at Lahore under the influence of:", opts:["INC","Brahmo Samaj","Arya Samaj","Theosophical Society"], ans:2, exp:"Under the influence of Arya Samaj, Lala Lajpat Rai founded National School at Lahore. He also presided over the AITUC in 1920 and fought against the Simon Commission." },
+  { section:"Extremist Phase", q:"Bipin Chandra Pal entered which organisation after discarding orthodox Hinduism?", opts:["Arya Samaj","Brahmo Samaj","Theosophical Society","Ramakrishna Mission"], ans:1, exp:"Bipin Chandra Pal discarded orthodox Hinduism and entered the Brahmo Samaj. He visited England and America and led the Swadeshi movement, carrying the gospel of Boycott, Swadeshi, National Education, Swaraj, and Passive Resistance." },
+  { section:"Extremist Phase", q:"Sri Aurobindo passed the ICS exam with record marks in:", opts:["Mathematics and Science","Greek and Latin","History and Economics","Law and Philosophy"], ans:1, exp:"Sri Aurobindo Ghosh passed the ICS (Indian Civil Service) exam with record marks in Greek and Latin. He had European upbringing and later worked for secret societies in Bengal and Maharashtra." },
+  { section:"Extremist Phase", q:"The Morley-Minto Reforms (1909) were introduced when the Viceroy of India was:", opts:["Lord Curzon","Lord Dufferin","Lord Minto","Lord Chelmsford"], ans:2, exp:"The Morley-Minto Reforms were introduced in 1909 during the period when Lord Minto was the Viceroy of India. John Morley was the Secretary of State for India." },
+  { section:"Extremist Phase", q:"Lala Lajpat Rai is associated with which province as the Extremist leader?", opts:["Bengal","Maharashtra","Punjab","Bihar"], ans:2, exp:"Lala Lajpat Rai was the Extremist leader from Punjab, known as 'Punjab Kesari' (Lion of Punjab). He spread the Swadeshi message in Punjab and Northern India." },
+  { section:"Extremist Phase", q:"Tilak organised the Ganpati Festival in:", opts:["1885","1890","1893","1897"], ans:2, exp:"Bal Gangadhar Tilak organised the Ganpati (Ganesh) Festival in 1893 and the Shivaji Festival in 1895, using these religious and cultural gatherings as platforms for nationalist mobilisation." },
+  { section:"Extremist Phase", q:"Which famous book did Tilak write while imprisoned?", opts:["Gita Rahasya","Poverty and Un-British Rule in India","History of British India","Hindu Pad Padshahi"], ans:0, exp:"Tilak wrote 'Gita Rahasya' while imprisoned in Mandalay Jail. In this book, he interpreted the Bhagavad Gita as advocating action and struggle rather than passive renunciation." },
+
+  // ── SWADESHI & LATER DEVELOPMENTS (Q61–Q80) ──
+  { section:"Swadeshi & Later Developments", q:"The All India Muslim League was set up in December 1906 at Dhaka by:", opts:["Syed Ahmed Khan","Nawab Salimullah of Dacca","Aga Khan","Badruddin Tyebji"], ans:1, exp:"The All India Muslim League was set up by Nawab Salimullah of Dacca (Dhaka) at Dhaka in December 1906. The League supported the Partition of Bengal and demanded special safeguards for Muslims." },
+  { section:"Swadeshi & Later Developments", q:"The Muslim League opposed which movement and demanded separate electorates for Muslims?", opts:["Non-Cooperation Movement","Swadeshi Movement","Civil Disobedience","Quit India"], ans:1, exp:"The Muslim League opposed the Swadeshi movement and demanded special safeguards for its community along with a separate electorate for Muslims. This created communal differences between Hindus and Muslims." },
+  { section:"Swadeshi & Later Developments", q:"At the Calcutta Session of INC in 1906, 'Swaraj' was adopted as the goal under whose presidentship?", opts:["Gopal Krishna Gokhale","W.C. Banerjee","Dadabhai Naoroji","Lala Lajpat Rai"], ans:2, exp:"At the Calcutta Session of INC (December 1906), Dadabhai Naoroji declared in his presidential address that the goal of the INC was 'self-government or Swaraj like that of the United Kingdom.'" },
+  { section:"Swadeshi & Later Developments", q:"The INC was divided into Extremists and Moderates at the Surat Session in:", opts:["1905","1906","1907","1908"], ans:2, exp:"The INC formally split at the Surat Session of 1907. The Extremists were led by Tilak, Lajpat Rai, and Bipin Chandra Pal, while the Moderates were led by Gopal Krishna Gokhale." },
+  { section:"Swadeshi & Later Developments", q:"Syed Haider Raza spread the Swadeshi movement in:", opts:["Punjab and Northern India","Delhi, Rawalpindi, Kangra, Jammu, Multan, and Hardwar","Madras Presidency","Central Provinces"], ans:1, exp:"Syed Haider Raza set the agenda in Delhi, Rawalpindi, Kangra, Jammu, Multan, and Hardwar, all of which witnessed active public participation in the Swadeshi Movement." },
+  { section:"Swadeshi & Later Developments", q:"Chidambaram Pillai took the Swadeshi movement to:", opts:["Punjab","Bengal","Madras Presidency","United Provinces"], ans:2, exp:"Chidambaram Pillai took the Swadeshi movement to the Madras Presidency, which was also galvanised by Bipin Chandra Pal's extensive lecture tour." },
+  { section:"Swadeshi & Later Developments", q:"The Morley-Minto Reforms introduced separate electorates to:", opts:["Promote national unity","Encourage the notion that political interests of Hindus and Muslims were separate","Strengthen the Congress","Give Indians more power"], ans:1, exp:"The Morley-Minto Reforms introduced separate electorates to encourage the notion that the political, economic, and cultural interests of Hindus and Muslims were separate — a deliberate divide-and-rule policy." },
+  { section:"Swadeshi & Later Developments", q:"The Home Rule League was founded by B.G. Tilak at Pune on:", opts:["January 1, 1916","April 28, 1916","August 15, 1916","December 28, 1916"], ans:1, exp:"B.G. Tilak founded the Indian Home Rule League at Pune on April 28, 1916. Separately, Annie Besant started her Home Rule Movement in September 1916, inspired by the Irish rebellion." },
+  { section:"Swadeshi & Later Developments", q:"Annie Besant's Home Rule Movement was inspired by:", opts:["American Revolution","French Revolution","Irish Rebellion","Russian Revolution"], ans:2, exp:"Annie Besant started the Home Rule Movement in India in September 1916, inspired by the Irish rebellion/Home Rule movement. Tilak wholeheartedly supported this movement." },
+  { section:"Swadeshi & Later Developments", q:"The Lucknow Pact of 1916 was between:", opts:["INC and British Government","Congress and Muslim League","INC and Home Rule League","Moderates and Extremists"], ans:1, exp:"The Lucknow Pact (1916) was between the Indian National Congress and the All India Muslim League. Both were holding sessions at Lucknow in 1916 and concluded this famous pact." },
+  { section:"Swadeshi & Later Developments", q:"In the Lucknow Pact (1916), the Congress accepted:", opts:["Full independence demand","Separate electorates for Muslims","Abolition of provincial councils","Partition of India"], ans:1, exp:"In the Lucknow Pact, the Congress accepted the separate electorate for Muslims while both organisations jointly demanded 'dominion status' for India." },
+  { section:"Swadeshi & Later Developments", q:"The Montagu Declaration of August 1917 promised:", opts:["Complete independence","Partition of India","Gradual transfer of control of Indian government to Indian people","Full franchise for Indians"], ans:2, exp:"The Montagu Declaration (August Declaration) of 1917 promised that the control over the Indian government would be transferred gradually to the Indian people. It was a result of Hindu-Muslim unity in the Lucknow Pact." },
+  { section:"Swadeshi & Later Developments", q:"Lala Lajpat Rai left for Britain after:", opts:["The Lucknow Pact","The Surat Split in 1908","The Partition of Bengal","The formation of Muslim League"], ans:1, exp:"After the Surat Split and the government's crackdown on Extremists in 1908, Lala Lajpat Rai temporarily left for Britain. Aurobindo Ghosh left for Pondicherry, and Bipin Chandra Pal also quit politics temporarily." },
+  { section:"Swadeshi & Later Developments", q:"Anti-British feelings were generated among Muslims following a war between Britain and:", opts:["Germany","France","Turkey","Russia"], ans:2, exp:"Anti-British feelings were generated among Muslims following a war between Britain and Turkey. This opened the way for Congress and Muslim League unity, leading to the Lucknow Pact of 1916." },
+  { section:"Swadeshi & Later Developments", q:"Tilak wrote his famous book 'Gita Rahasya' while imprisoned at:", opts:["Alipore Jail","Cellular Jail, Andaman","Mandalay Jail, Burma","Yeravda Jail"], ans:2, exp:"Tilak wrote 'Gita Rahasya' while imprisoned at Mandalay Jail in Burma, where he was sentenced for 6 years for writing seditious articles." },
+  { section:"Swadeshi & Later Developments", q:"Ajit Singh and Lala Lajpat Rai spread the Swadeshi message in:", opts:["Madras","Bengal","Punjab and Northern India","Central Provinces"], ans:2, exp:"Ajit Singh and Lala Lajpat Rai spread the Swadeshi message in Punjab and other parts of Northern India during the Swadeshi movement of 1905-08." },
+  { section:"Swadeshi & Later Developments", q:"East Bengal, which was created by the Partition of Bengal (1905), later became:", opts:["Present-day West Bengal","Pakistan and then Bangladesh","Assam","Burma"], ans:1, exp:"East Bengal, created by the Partition of Bengal in 1905, later became East Pakistan and then the present-day country of Bangladesh." },
+  { section:"Swadeshi & Later Developments", q:"The INC condemned the Partition of Bengal:", opts:["Partially","Selectively","Unanimously","Never"], ans:2, exp:"The INC unanimously condemned the Partition of Bengal. The partition sparked the Boycott and Swadeshi movement which was one of the most important phases of the Indian national movement." },
+  { section:"Swadeshi & Later Developments", q:"The Boycott and Swadeshi movement had its genesis in:", opts:["The Simon Commission","The Anti-Partition movement against division of Bengal","Non-Cooperation Movement","The Extremist Phase"], ans:1, exp:"The Boycott and Swadeshi movement had its genesis in the anti-partition movement which was started to oppose the British decision to divide Bengal in 1905." },
+  { section:"Swadeshi & Later Developments", q:"After the 1908 crackdown on Extremists, the national movement as a whole:", opts:["Became stronger","Declined","Transformed into a mass movement","Merged with the Muslim League"], ans:1, exp:"After 1908, following the arrest of Tilak and the exit of Aurobindo Ghosh, Bipin Chandra Pal, and Lajpat Rai from active politics, the national movement as a whole declined significantly." },
+
+  // ── MIXED REVISION (Q81–Q100) ──
+  { section:"Revision Round", q:"Which state was annexed by Lord Dalhousie using the Doctrine of Lapse that directly caused Rani Lakshmi Bai to join the revolt?", opts:["Awadh","Satara","Jhansi","Nagpur"], ans:2, exp:"Jhansi was annexed by Lord Dalhousie using the Doctrine of Lapse because Rani Lakshmi Bai's adopted son was not recognised as heir. This directly caused Rani Lakshmi Bai to join the revolt of 1857." },
+  { section:"Revision Round", q:"Who presided over the Benaras Session of INC (1905) that endorsed the Swadeshi movement?", opts:["Bal Gangadhar Tilak","Dadabhai Naoroji","Gopal Krishna Gokhale","Surendra Nath Banerjee"], ans:2, exp:"The Benaras Session of INC (1905) was presided over by G.K. Gokhale, who endorsed the Swadeshi and Boycott Movement of Bengal, though he remained committed to moderate methods." },
+  { section:"Revision Round", q:"'Maro Firangi ko' was the slogan shouted by mutineers at:", opts:["Delhi","Kanpur","Meerut","Barrackpore"], ans:2, exp:"At Meerut, when the soldiers broke open jails and went on a rampage on May 10, 1857, they shouted 'Maro Firangi ko,' murdered Europeans, burnt their houses, and then marched to Delhi." },
+  { section:"Revision Round", q:"Nana Sahib was refused pension because he was the adopted son of:", opts:["The last Mughal Emperor","Peshwa Baji Rao II","The Nawab of Awadh","The Nizam of Hyderabad"], ans:1, exp:"Nana Sahib was refused pension because he was the adopted son of Peshwa Baji Rao II. The British did not recognise adopted sons for succession or pension, which became a major political grievance." },
+  { section:"Revision Round", q:"Which Viceroy's policies — including the Partition of Bengal — directly led to the rise of the Extremist phase?", opts:["Lord Dufferin","Lord Minto","Lord Curzon","Lord Chelmsford"], ans:2, exp:"Lord Curzon's reactionary policies — Calcutta Cooperation Act (1904), Indian Universities Act (1905), and Partition of Bengal (1905) — were major reasons for the emergence of the Extremist phase." },
+  { section:"Revision Round", q:"S.N. Sen said about the Revolt of 1857: 'What began as a fight for religion ended as':", opts:["A communal riot","A war for independence","A political conspiracy","A military mutiny"], ans:1, exp:"S.N. Sen wrote: 'What began as a fight for religion ended as a war for independence.' This view acknowledges both the initial religious trigger and the broader nationalist significance of the revolt." },
+  { section:"Revision Round", q:"The Swadeshi movement involved the promotion of Indian goods and the boycott of foreign goods. Bonfires of foreign goods were launched in:", opts:["Villages only","All major cities","Only Calcutta","Only Bombay and Pune"], ans:1, exp:"Bonfires of foreign goods were launched on a large scale in all major cities across India during the Swadeshi movement of 1905-08." },
+  { section:"Revision Round", q:"The Lal-Bal-Pal trio stood for:", opts:["Lajpat Rai, Banerjee, Pal","Lajpat Rai, Tilak, Pal","Lajpat Rai, Tilak, Gokhale","Tilak, Aurobindo, Pal"], ans:1, exp:"Lal-Bal-Pal stands for Lala Lajpat Rai (Lal), Bal Gangadhar Tilak (Bal), and Bipin Chandra Pal (Pal) — the three key Extremist leaders who led the militant nationalist movement." },
+  { section:"Revision Round", q:"The INC under Dadabhai Naoroji at the Calcutta Session (1906) adopted which demand as its goal?", opts:["Purna Swaraj (Complete Independence)","Dominion Status (Swaraj)","Home Rule","Federal System"], ans:1, exp:"At the Calcutta Session (1906), Naoroji in his presidential address declared the goal of the INC was 'self-government or Swaraj like that of the United Kingdom' — i.e., Dominion Status, not complete independence." },
+  { section:"Revision Round", q:"The abolition of Sati (1829) and the legalisation of widow remarriage (1856) were British social reforms that contributed to which cause of the 1857 revolt?", opts:["Political cause","Economic cause","Socio-religious cause","Military cause"], ans:2, exp:"The British social reforms including abolition of Sati (1829) and legalisation of widow remarriage (1856) hurt the sentiments of orthodox and conservative people, contributing to the socio-religious cause of the revolt." },
+  { section:"Revision Round", q:"The Surat Split is named after the city of Surat in which present-day state?", opts:["Maharashtra","Rajasthan","Gujarat","Madhya Pradesh"], ans:2, exp:"Surat is located in present-day Gujarat. The famous Surat Split of 1907 took place on the banks of the river Tapti at this location during the INC session." },
+  { section:"Revision Round", q:"Kuer Singh led the revolt of 1857 in:", opts:["Jhansi","Lucknow","Bihar","Allahabad"], ans:2, exp:"Kuer Singh led the revolt of 1857 in Bihar along with his associate Amar Singh. The British suppressors there were William Taylor and Vincent Eyre." },
+  { section:"Revision Round", q:"The phrase 'Lal-Bal-Pal' represents the three pillars of which phase of the Indian national movement?", opts:["Moderate Phase","Extremist Phase","Gandhian Phase","Revolutionary Phase"], ans:1, exp:"The Lal-Bal-Pal trio represented the Extremist Phase (1905-1917) of the Indian national movement, characterised by militant nationalism, Swadeshi, boycott, and mass political struggle." },
+  { section:"Revision Round", q:"The Calcutta Cooperation Act (1904) was passed under which Viceroy, fuelling Extremist anger?", opts:["Lord Dufferin","Lord Minto","Lord Curzon","Lord Ripon"], ans:2, exp:"Lord Curzon passed the Calcutta Cooperation Act (1904) and the Indian Universities Act (1905), both seen as reactionary measures that directly contributed to the rise of Extremism and dissatisfaction with British rule." },
+  { section:"Revision Round", q:"After the revolt of 1857, the total expense of the suppression of the revolt was:", opts:["Borne by the British Crown","Borne by the East India Company","Thrown on the Indian people","Shared between British and Indians"], ans:2, exp:"One of the consequences of the 1857 Revolt was that the total expense of its suppression was thrown on the Indian people — reflecting the exploitative nature of British rule." },
+  { section:"Revision Round", q:"Who among the following was the British Suppressor at Kanpur during the Revolt of 1857?", opts:["John Nicholson","Hugh Rose","Colin Campbell","Colonel Neil"], ans:2, exp:"Colin Campbell suppressed the revolt at Kanpur (December 6, 1857) and also recaptured Lucknow. Nana Sahib and Tantia Tope led the revolt at Kanpur." },
+  { section:"Revision Round", q:"Bipin Chandra Pal founded which publication?", opts:["Kesari","Jugantar","Vande Matram","New India"], ans:2, exp:"Bipin Chandra Pal founded 'Vande Matram' and also the English weekly 'New India.' He led the Swadeshi movement and carried the gospel of Boycott, Swadeshi, National Education, Swaraj, and Passive Resistance." },
+  { section:"Revision Round", q:"The Revolt of 1857 resulted in: (i) End of Company rule, (ii) Governor-General got title of Viceroy, (iii) Doctrine of Lapse was withdrawn. Which are correct?", opts:["Only (i)","Only (i) and (ii)","Only (ii) and (iii)","All three — (i), (ii), and (iii)"], ans:3, exp:"All three are correct outcomes of the Revolt of 1857: (i) Company rule ended in August 1858, (ii) The Governor-General also became Viceroy, and (iii) the Doctrine of Lapse was withdrawn." },
+  { section:"Revision Round", q:"The Boycott and Swadeshi movement began as a result of which specific event?", opts:["Formation of Muslim League","Partition of Bengal (1905)","Surat Split (1907)","Morley-Minto Reforms (1909)"], ans:1, exp:"The Boycott and Swadeshi movement had its genesis in the anti-partition movement started to oppose the British decision to partition Bengal in 1905. October 16, 1905 became a day of national mourning." },
+  { section:"Revision Round", q:"The Montagu Declaration of 1917 is also called:", opts:["Lucknow Declaration","August Declaration","Swaraj Declaration","Morley Declaration"], ans:1, exp:"The Montagu Declaration of August 1917 is also called the 'August Declaration.' It promised the gradual transfer of control of the Indian government to the Indian people and was seen as a result of the Lucknow Pact's show of Hindu-Muslim unity." }
+];
+
+const SECTIONS = {};
+QUESTIONS.forEach(q => {
+  if (!SECTIONS[q.section]) SECTIONS[q.section] = [];
+  SECTIONS[q.section].push(q);
+});
+
+let timerInterval;
+let secondsLeft = 60 * 60;
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft / 60).toString().padStart(2,'0');
+    const s = (secondsLeft % 60).toString().padStart(2,'0');
+    const el = document.getElementById('timer');
+    el.textContent = `${m}:${s}`;
+    if (secondsLeft <= 300) el.classList.add('urgent');
+    if (secondsLeft <= 0) { clearInterval(timerInterval); submitExam(true); }
+  }, 1000);
+}
+
+function buildQuiz() {
+  const form = document.getElementById('quiz-form');
+  let sectionName = '';
+  QUESTIONS.forEach((q, i) => {
+    if (q.section !== sectionName) {
+      sectionName = q.section;
+      const st = document.createElement('div');
+      st.className = 'section-title';
+      st.innerHTML = `<span class="section-num">${sectionName.toUpperCase()}</span>`;
+      form.appendChild(st);
+    }
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <div class="options">
+        ${q.opts.map((o,j) => `
+          <label class="opt-label" id="lbl-${i}-${j}">
+            <input type="radio" name="q${i}" value="${j}" onchange="markAnswered(${i},${j})">
+            <div class="opt-letter">${String.fromCharCode(65+j)}</div>
+            <div class="opt-text">${o}</div>
+          </label>
+        `).join('')}
+      </div>
+    `;
+    form.appendChild(card);
+  });
+  updateProgress();
+}
+
+function markAnswered(qi, vi) {
+  const labels = document.querySelectorAll(`[id^="lbl-${qi}-"]`);
+  labels.forEach(l => l.classList.remove('selected'));
+  document.getElementById(`lbl-${qi}-${vi}`).classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress() {
+  let count = 0;
+  QUESTIONS.forEach((q,i) => {
+    const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+    if (chosen) count++;
+  });
+  const pct = (count / QUESTIONS.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${count} / ${QUESTIONS.length} answered`;
+}
+
+function submitExam(forced = false) {
+  let unanswered = 0;
+  QUESTIONS.forEach((q,i) => {
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) unanswered++;
+  });
+  if (!forced && unanswered > 0) {
+    const warn = document.getElementById('warn-msg');
+    warn.textContent = `⚠ You have ${unanswered} unanswered question${unanswered>1?'s':''}. Submit anyway?`;
+    warn.style.display = 'block';
+    warn.onclick = () => finishExam();
+    return;
+  }
+  finishExam();
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  document.getElementById('quiz-main').style.display = 'none';
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-text').textContent = 'Exam Submitted';
+
+  let correct = 0, wrong = 0, skipped = 0;
+  const userAnswers = [];
+  QUESTIONS.forEach((q,i) => {
+    const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+    const val = chosen ? parseInt(chosen.value) : -1;
+    userAnswers.push(val);
+    if (val === -1) skipped++;
+    else if (val === q.ans) correct++;
+    else wrong++;
+  });
+
+  const pct = Math.round((correct / QUESTIONS.length) * 100);
+  document.getElementById('final-score').textContent = correct;
+  document.getElementById('final-pct').textContent = pct + '%';
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('stat-skipped').textContent = skipped;
+
+  let grade, gradeClass;
+  if (pct >= 80) { grade = '🏆 Outstanding — Exam Ready!'; gradeClass = 'grade-ex'; }
+  else if (pct >= 60) { grade = '✓ Good Performance'; gradeClass = 'grade-gd'; }
+  else if (pct >= 40) { grade = '~ Average — Keep Revising'; gradeClass = 'grade-av'; }
+  else { grade = '✗ Needs More Practice'; gradeClass = 'grade-pw'; }
+  const gradeEl = document.getElementById('final-grade');
+  gradeEl.textContent = grade; gradeEl.className = 'score-grade ' + gradeClass;
+
+  // Section breakdown
+  const secBreak = {};
+  QUESTIONS.forEach((q,i) => {
+    if (!secBreak[q.section]) secBreak[q.section] = { total:0, correct:0 };
+    secBreak[q.section].total++;
+    if (userAnswers[i] === q.ans) secBreak[q.section].correct++;
+  });
+  const sbEl = document.getElementById('section-breakdown');
+  Object.entries(secBreak).forEach(([sec, data]) => {
+    const p = Math.round((data.correct / data.total) * 100);
+    sbEl.innerHTML += `
+      <div class="ss-row">
+        <div class="ss-name">${sec}</div>
+        <div class="ss-bar-bg"><div class="ss-bar-fill" style="width:${p}%"></div></div>
+        <div class="ss-pct">${data.correct}/${data.total}</div>
+      </div>`;
+  });
+
+  // Review
+  const rvEl = document.getElementById('review-list');
+  QUESTIONS.forEach((q,i) => {
+    const uAns = userAnswers[i];
+    const isCorrect = uAns === q.ans;
+    const isSkipped = uAns === -1;
+    const cls = isSkipped ? 'skipped' : isCorrect ? 'correct' : 'wrong';
+    const badge = isSkipped ? '<span class="review-badge badge-s">Skipped</span>' : isCorrect ? '<span class="review-badge badge-c">Correct</span>' : '<span class="review-badge badge-w">Wrong</span>';
+    const ansLine = isSkipped
+      ? `<div class="review-answers">Correct: <span class="ans-correct">${q.opts[q.ans]}</span></div>`
+      : isCorrect
+      ? `<div class="review-answers">Your answer: <span class="ans-correct">${q.opts[uAns]}</span></div>`
+      : `<div class="review-answers">Your answer: <span class="ans-wrong">${q.opts[uAns]}</span> &nbsp;|&nbsp; Correct: <span class="ans-correct">${q.opts[q.ans]}</span></div>`;
+    rvEl.innerHTML += `
+      <div class="review-card ${cls}">
+        <div class="review-q">${badge} <span>Q${i+1}. ${q.q}</span></div>
+        ${ansLine}
+        <div class="review-exp">${q.exp}</div>
+      </div>`;
+  });
+
+  const sc = document.getElementById('score-screen');
+  sc.style.display = 'block';
+  sc.scrollIntoView({ behavior: 'smooth' });
+}
+
+buildQuiz();
+startTimer();
+</script>
+</body>
+</html>
